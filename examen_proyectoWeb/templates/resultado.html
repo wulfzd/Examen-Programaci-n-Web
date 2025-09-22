@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        {% if mensaje %}
+            <h2 class="{% if es_error %}error{% else %}success{% endif %}">{{ mensaje }}</h2>
+        {% else %}
+            <h2>Resumen de Compra para: {{ nombre }}</h2>
+            <p><strong>Total sin descuento:</strong> ${{ "{:,.0f}".format(total_sin_descuento) }}</p>
+            {% if descuento_aplicado > 0 %}
+                <p><strong>Descuento aplicado:</strong> {{ descuento_aplicado }}%</p>
+                <p><strong>Total a pagar:</strong> ${{ "{:,.0f}".format(total_con_descuento) }}</p>
+            {% else %}
+                <p><strong>No aplica descuento.</strong></p>
+                <p><strong>Total a pagar:</strong> ${{ "{:,.0f}".format(total_sin_descuento) }}</p>
+            {% endif %}
+        {% endif %}
+        <br>
+        <a href="{{ url_for('index') }}" class="btn-back">Volver al Menú Principal</a>
+    </div>
+</body>
+</html>
